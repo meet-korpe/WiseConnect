@@ -4,6 +4,7 @@ import { useToast } from '../dashboards/ToastProvider';
 import AlumniSidebar from './AlumniSidebar';
 import AnimatedBackground from '../logins/AnimatedBackground';
 import './styles/postOpportunity.css';
+import apiFetch from '../../api';
 
 // Icon components
 const BackIcon = ({ className }) => (
@@ -45,9 +46,8 @@ export default function PostOpportunity() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   useEffect(() => {
-    fetch('/check-session', {
-      method: 'GET',
-      credentials: 'include'
+    apiFetch('/check-session', {
+      method: 'GET'
     })
       .then(res => res.json())
       .then(data => {

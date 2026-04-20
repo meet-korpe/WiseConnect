@@ -2,8 +2,9 @@ import React, { useState, useEffect } from "react";
 import AdminSidebar from '../admin/AdminSidebar'
 import { useNavigate } from "react-router-dom";
 import AnimatedBackground from '../logins/AnimatedBackground';
+import apiFetch from '../../api';
 
-const AdminStudentList = () => {
+const AdminAlumniList = () => {
     const [loading, setLoading] = useState(true);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [alumni, setAlumni] = useState([]);
@@ -11,7 +12,7 @@ const AdminStudentList = () => {
 
     useEffect(() => {
         // Check session and authentication
-        fetch('/check-session', { method: 'GET', credentials: 'include' })
+        apiFetch('/check-session', { method: 'GET' })
             .then(res => res.json())
             .then(data => {
                 if (data.sessionData && data.sessionData.isAdmin && data.sessionData.userType === 'admin') {

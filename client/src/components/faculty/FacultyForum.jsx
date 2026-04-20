@@ -4,8 +4,10 @@ import FacultySidebar from "./FacultySidebar";
 import { io } from "socket.io-client";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../dashboards/ToastProvider";
+import API_BASE_URL from "../../config";
+import apiFetch from "../../api";
 
-const socket = io("http://localhost:5001"); // Use your backend server address/port
+const socket = io(API_BASE_URL); // Use your backend server address/port
 
 
 export default function AlumniForum() {
@@ -44,7 +46,7 @@ export default function AlumniForum() {
     useEffect(() => {
         if (!isAuthenticated) return; // Safe to avoid fetching if not authenticated
 
-        fetch("http://localhost:5001/forum/history")
+        apiFetch('/forum/history')
             .then(res => res.json())
             .then(data => setMessages(data));
     }, [isAuthenticated]);

@@ -3,6 +3,7 @@ import AdminSidebar from '../admin/AdminSidebar'
 import '../faculty/styles/dashboard.css';
 import { useNavigate } from "react-router-dom";
 import AnimatedBackground from '../logins/AnimatedBackground';
+import apiFetch from '../../api';
 
 const FacultyDashboard = () => {
     const [loading, setLoading] = useState(true);
@@ -11,9 +12,8 @@ const FacultyDashboard = () => {
 
 
     useEffect(() => {
-        fetch('/check-session', {
-            method: 'GET',
-            credentials: 'include'
+        apiFetch('/check-session', {
+            method: 'GET'
         })
             .then(res => res.json())
             .then(data => {

@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Sidebar from "../dashboards/Sidebar";
 import AnimatedBackground from "../logins/AnimatedBackground";
+import apiFetch from "../../api";
 
 function DataTable({ title, rows }) {
     const columns = useMemo(() => {
@@ -63,7 +64,7 @@ export default function AdminUserLists() {
     const [alumni, setAlumni] = useState([]);
 
     useEffect(() => {
-        fetch('/check-session', { credentials: 'include' })
+        apiFetch('/check-session')
             .then(res => res.json())
             .then(data => {
                 if (data.sessionData && data.sessionData.isAdmin && data.sessionData.userType === 'admin') {

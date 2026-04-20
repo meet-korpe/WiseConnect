@@ -4,6 +4,7 @@ import AnimatedBackground from '../logins/AnimatedBackground';
 import { useToast } from '../dashboards/ToastProvider';
 import { useNavigate } from "react-router-dom";
 import Sidebar from './FacultySidebar.jsx';
+import apiFetch from '../../api';
 
 const sampleCsv = 'Name,Email,Phone\nJane Doe,jane.doe@university.edu,9876543210\nJohn Smith,john.smith@university.edu,9123456780';
 
@@ -26,9 +27,8 @@ const AddStudents = () => {
 
 
     useEffect(() => {
-        fetch('/check-session', {
-            method: 'GET',
-            credentials: 'include'
+        apiFetch('/check-session', {
+            method: 'GET'
         })
             .then(res => res.json())
             .then(data => {

@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useToast } from './toast/ToastProvider.js';
+import { useToast } from "./toast/ToastProvider.jsx";
 import './styles/profile.css';
 import Sidebar from './FacultySidebar.jsx';
 import { useNavigate } from 'react-router-dom';
 import AnimatedBackground from '../logins/AnimatedBackground';
+import apiFetch from '../../api';
 
 const TabButton = ({ id, active, onClick, children }) => (
   <button
@@ -148,9 +149,8 @@ const FacultyProfile = () => {
   };
 
   useEffect(() => {
-    fetch('/check-session', {
-      method: 'GET',
-      credentials: 'include',
+    apiFetch('/check-session', {
+      method: 'GET'
     })
       .then((res) => res.json())
       .then((data) => {

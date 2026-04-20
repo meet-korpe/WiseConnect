@@ -15,6 +15,7 @@ import { useNavigate } from "react-router-dom";
 import FacultySidebar from './FacultySidebar';
 import { useToast } from '../dashboards/ToastProvider';
 import AnimatedBackground from '../logins/AnimatedBackground';
+import apiFetch from '../../api';
 
 const initialFormData = {
   title: '',
@@ -85,13 +86,13 @@ const EventOversight = () => {
     (async () => {
       try {
         setLoading(true);
-        const sessionRes = await fetch('/check-session', { method: 'GET', credentials: 'include' });
+        const sessionRes = await apiFetch('/check-session', { method: 'GET' });
         const sessionData = await sessionRes.json();
 
         if (sessionData.sessionData?.isFaculty && sessionData.sessionData?.userType === 'faculty') {
           setIsAuthenticated(true);
           await fetchEvents();
-          const res = await fetch('/faculty/get-all-alumni', { credentials: 'include' });
+          const res = await apiFetch('/faculty/get-all-alumni');
           const data = await res.json();
           setAlumniList(data.alumni || []);
         } else {

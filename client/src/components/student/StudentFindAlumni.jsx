@@ -4,6 +4,7 @@ import "../student/styles/overview.css";
 import AnimatedBackground from '../logins/AnimatedBackground.jsx';
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../dashboards/ToastProvider";
+import apiFetch from '../../api';
 
 function StudentFindAlumni() {
     const [alumni, setAlumni] = useState([]);
@@ -17,7 +18,7 @@ function StudentFindAlumni() {
     const { showToast } = useToast();
 
     useEffect(() => {
-        fetch('/check-session', { method: 'GET', credentials: 'include' })
+        apiFetch('/check-session', { method: 'GET' })
             .then(res => res.json())
             .then(data => {
                 if (data.sessionData && data.sessionData.isStudent && data.sessionData.userType === 'student') {

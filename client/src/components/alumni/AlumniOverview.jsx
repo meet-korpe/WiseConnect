@@ -3,6 +3,7 @@ import AlumniSidebar from './AlumniSidebar';
 import AnimatedBackground from "../logins/AnimatedBackground";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../dashboards/ToastProvider.jsx";
+import apiFetch from '../../api';
 
 // Simple icon components
 const Users = ({ className }) => (
@@ -38,7 +39,7 @@ function AlumniOverview() {
     const { showToast } = useToast();
 
     useEffect(() => {
-        fetch('/check-session', { method: 'GET', credentials: 'include' })
+        apiFetch('/check-session', { method: 'GET' })
             .then(res => res.json())
             .then(data => {
                 if (data.sessionData && data.sessionData.isAlumni && data.sessionData.userType === 'alumni') {

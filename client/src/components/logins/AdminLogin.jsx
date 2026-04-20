@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from 'react-router-dom';
 import { Settings, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import AnimatedBackground from './AnimatedBackground';
+import apiFetch from '../../api';
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -17,9 +18,8 @@ const AdminLogin = () => {
   const [showAdminKey, setShowAdminKey] = useState(false);
 
   useEffect(() => {
-    fetch('/check-session', {
-      method: 'GET',
-      credentials: 'include'
+    apiFetch('/check-session', {
+      method: 'GET'
     })
       .then(res => res.json())
       .then(data => {

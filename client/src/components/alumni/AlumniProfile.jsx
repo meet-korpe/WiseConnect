@@ -22,6 +22,7 @@ import {
 import "./styles/profile.css";
 import AnimatedBackground from "../logins/AnimatedBackground";
 import Sidebar from './AlumniSidebar';
+import apiFetch from '../../api';
 
 function AlumniProfile() {
     const navigate = useNavigate();
@@ -184,15 +185,14 @@ function AlumniProfile() {
     };
 
     useEffect(() => {
-        fetch('/check-session', {
-            method: 'GET',
-            credentials: 'include'
+        apiFetch('/check-session', {
+            method: 'GET'
         })
             .then(res => res.json())
             .then(data => {
                 if (data.sessionData && data.sessionData.isAlumni && data.sessionData.userType === 'alumni') {
                     setIsAuthenticated(true);
-                    return fetch('/alumni/getProfile', {
+                    return apiFetch('/alumni/getProfile', {
                         method: 'GET',
                         credentials: 'include'
                     });

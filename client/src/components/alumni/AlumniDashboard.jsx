@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useToast } from '../dashboards/ToastProvider';
 import AnimatedBackground from '../logins/AnimatedBackground';
 import AlumniSidebar from './AlumniSidebar';
+import apiFetch from '../../api';
 
 // Icon components
 
@@ -82,7 +83,7 @@ export default function AlumniDashboard() {
     (async () => {
       try {
         setLoading(true);
-        const sessionRes = await fetch('/check-session', { method: 'GET', credentials: 'include' });
+        const sessionRes = await apiFetch('/check-session', { method: 'GET' });
         const sessionData = await sessionRes.json();
 
         if (sessionData.sessionData?.isAlumni && sessionData.sessionData?.userType === 'alumni') {

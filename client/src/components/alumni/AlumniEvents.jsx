@@ -4,6 +4,7 @@ import AlumniSidebar from './AlumniSidebar';
 import AnimatedBackground from '../logins/AnimatedBackground';
 import { useToast } from '../dashboards/ToastProvider';
 import './styles/events.css';
+import apiFetch from '../../api';
 
 const AlumniEvents = () => {
     const navigate = useNavigate();
@@ -15,12 +16,12 @@ const AlumniEvents = () => {
 
     // Session validation and fetch invited events
     useEffect(() => {
-        fetch('/check-session', { method: 'GET', credentials: 'include' })
+        apiFetch('/check-session', { method: 'GET' })
             .then(res => res.json())
             .then(data => {
                 if (data.sessionData && data.sessionData.isAlumni && data.sessionData.userType === 'alumni') {
                     setIsAuthenticated(true);
-                    return fetch('/alumni/get-invited-events', { method: 'GET', credentials: 'include' });
+                    return apiFetch('/alumni/get-invited-events', { method: 'GET' });
                 } else {
                     navigate('/alumni-login');
                     return Promise.reject('Not authenticated');
