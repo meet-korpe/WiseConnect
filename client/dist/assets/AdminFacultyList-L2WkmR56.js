@@ -1,0 +1,1 @@
+import{a as e,v as t}from"./AdminSidebar-CDOuPEff.js";t(),e();var n=AdminStudentList;export{n as default};
