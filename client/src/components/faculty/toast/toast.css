@@ -1,0 +1,27 @@
+.toaster {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toaster.br { bottom: 24px; right: 24px; }
+
+.toast {
+  pointer-events: all;
+  min-width: 280px;
+  max-width: 360px;
+  background: white;
+  border: 1px solid #ecf0f1;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+.toast.default { border-left: 4px solid #3498db; }
+.toast.destructive { border-left: 4px solid #e74c3c; }
+
+.toast-title { font-weight: 700; color: #2c3e50; margin-bottom: 4px; }
+.toast-desc { color: #7f8c8d; font-size: 14px; }
+
+

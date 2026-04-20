@@ -1,0 +1,23 @@
+
+.welcome-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 40px;
+}
+
+.welcome-page h1 {
+  color: #2c3e50;
+  font-size: 32px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.welcome-page p {
+  color: #7f8c8d;
+  font-size: 18px;
+  margin: 0;
+}
