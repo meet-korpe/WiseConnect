@@ -27,7 +27,7 @@ const AdminFacultyList = () => {
 
     useEffect(() => {
         if (isAuthenticated) {
-            fetch('/admin/fetch-all-faculty', { method: 'GET', credentials: 'include' })
+            apiFetch('/admin/fetch-all-faculty', { method: 'GET' })
                 .then(res => res.json())
                 .then(data => {
                     if (Array.isArray(data)) {
